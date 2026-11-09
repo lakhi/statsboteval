@@ -229,9 +229,15 @@ FOOTNOTES = {
         text="Topics come from automated classification; label_versions.classification "
         "names the exact classifier version."
     ),
+    # Second sentence added with the WS 2026/27 roster refresh (D-64): the new Psychotherapy
+    # master's is published as `master`, not as a fifth level — a level that small would trip
+    # `_joint_partition_floor` in most windows and blank every level's messages with it. The
+    # sentence dates itself, so it stays true on windows before the programme existed and
+    # needs no window-scoped attachment.
     "status_rule": Footnote(
         text="Program level comes from coordinator roster lists; students who moved from "
-        "bachelor to master are counted by their status at usage time (per session)."
+        "bachelor to master are counted by their status at usage time (per session). From "
+        "Winter semester 2026/27, master also includes the new Psychotherapy master's programme."
     ),
     # 1.7.0 (D-55). Both texts appear wherever an enrolled total or a reach percentage is
     # shown. The scope caveat is the owner's wording and is not optional decoration: an

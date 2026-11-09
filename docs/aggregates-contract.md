@@ -246,7 +246,7 @@ Initial catalog:
 | `weeks_active_window` | weeks active counts only the weeks inside the selected window, so the shares are not comparable between windows of different length (schema 1.5.0 — D-53) |
 | `multi_label` | a message may carry several categories/themes; topic counts do not sum to the message total (schema 1.1.0) |
 | `label_provenance` | topics come from automated classification; `label_versions.classification` names the exact version (schema 1.1.0) |
-| `status_rule` | program level from coordinator roster lists; BA→MA transitioners counted by status at usage time, session-level (D-39) |
+| `status_rule` | program level from coordinator roster lists; BA→MA transitioners counted by status at usage time, session-level (D-39); from 2026W, master includes the Psychotherapy master's (D-64) |
 | `signup_level_rule` | a signup has no conversation, so its program level is read from the roster at the **registration date** rather than at usage time; a later BA→MA move does not reassign it. **Attached to `usage_context.by_status` entries only** — under All users no level is claimed (schema 1.9.0 — D-59) |
 | `trend_method` | how a trend is selected: gate (floor, size, effect, BH-adjusted p) then relevance ranking; census framing (schema 1.3.0 — D-49) |
 | `per_week_rate` | volume measures compared per covered week; within-period seasonality not corrected, in-progress periods averaged over weeks so far (schema 1.3.0) |

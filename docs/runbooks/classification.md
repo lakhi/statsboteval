@@ -44,6 +44,36 @@ each semester, or after an erasure):
 Unmatched corpus students aggregate as `unknown`; the importer prints a drift
 report so you notice when the roster needs a refresh.
 
+**Semester roster refresh (D-64).** The CSV is derived by
+`derive_student_status.py`, which sits beside the Excels, outside the repo. Run it from
+`pipeline/` *after* the extract, because it reads corpus membership from production
+`students` (read-only):
+
+```sh
+R="<records dir>"
+uv run --with openpyxl python -I "$R/derive_student_status.py" "$R"          # dry run, counts only
+uv run --with openpyxl python -I "$R/derive_student_status.py" "$R" --write  # keeps the old CSV
+.venv/bin/python -m statsboteval_pipeline.cli import-status --corpus data/corpus.duckdb
+```
+
+- **The status table is cumulative, never a current-enrollment snapshot.** It records each
+  student's level *at usage time*, so a student who graduated or left keeps their row, and
+  that row keeps labelling their past conversations. Dropping it would turn those
+  conversations into `unknown` and change numbers already published. Leavers matter only
+  for the enrolled-cohort denominator (`cohort_totals.json`). Rows leave the CSV only
+  through erasure (`erasure.md`).
+- **Know what kind of list arrived.** Coordinators send either full snapshots (`nov_2025`,
+  `mar_2026`: every enrolled student, about 3,500) or intake lists (`feb_2026`,
+  `StatsBot Liste` Oct 2026: new entries for one semester, a few hundred). Both can type
+  students. Only a full snapshot can supply a semester's enrolled total.
+- **The sheets are headerless; row 1 is a student.** Never print a row while inspecting a
+  list, header row included. Counts only.
+- A bachelor who appears on a new master intake sheet becomes a transitioner from that
+  semester (`ma_start_semester`). An earlier `ma_start_semester` already in the CSV is
+  earlier evidence and is kept.
+- The target is `0 corpus students unmatched`. Anything else means a registrant on no
+  list, so check the report's `no-list-match` / `untyped-snapshot-only` lines.
+
 ## One-off: bergmann-v1 import + validation (Task 19 gate)
 
 Before trusting `statsboteval-v1` on real data, import Bergmann's public

@@ -18,6 +18,18 @@ Research-relevant tables: `students`, `history`, plus the roster table `import`
 `cache_locks`, `jobs`, `job_batches`, `failed_jobs`, `sessions`, `migrations`,
 `password_reset_tokens`, `personal_access_tokens`) are Laravel scaffolding.
 
+**`rag_*` tables — the RAG trial's test stack, not production** (checked 2026-11-08,
+metadata only). The same database also holds a `rag_`-prefixed copy of every table
+(`rag_students`, `rag_history`, …) plus the trial's own `rag_roster` and
+`rag_allocation_slot`. They belong to the two-arm RAG trial, which runs from StatsBot's
+`rag-pilot` branch under its own URL and was still in test mode on that date (3 students,
+31 messages, all test traffic). The production `students`/`history` tables carry **no**
+trial columns: StatsBot `main` is unchanged since 2026-06-21. `extract.py` names its two
+unprefixed tables explicitly, so it never reads the test stack. **Revisit when the trial
+goes live:** if real students use the trial URL, their conversations land in `rag_history`
+and are invisible to this pipeline until the extract is taught to read them, with `arm`
+kept out of every published aggregate while the trial runs.
+
 ## `students` — one row per student
 
 Live prod schema (2026-07-07). ⚠️ **Prod-vs-repo drift, resolved:** the repo migrations'

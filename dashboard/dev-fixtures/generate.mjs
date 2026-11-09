@@ -606,7 +606,7 @@ const doc = {
       text: "Topics come from automated classification; label_versions.classification names the exact classifier version.",
     },
     status_rule: {
-      text: "Program level comes from coordinator roster lists; students who moved from bachelor to master are counted by their status at usage time (per session).",
+      text: "Program level comes from coordinator roster lists; students who moved from bachelor to master are counted by their status at usage time (per session). From Winter semester 2026/27, master also includes the new Psychotherapy master's programme.",
     },
     trend_method: {
       text: "Findings are the changes most likely to inform a teaching or tooling decision, among those large and consistent enough to stand out from normal variation.",
