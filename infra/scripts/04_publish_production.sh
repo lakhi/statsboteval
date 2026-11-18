@@ -80,12 +80,22 @@ FQDN="$(az webapp show --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
 curl -sf --max-time 120 "https://$FQDN/healthz" >/dev/null && echo "   healthz OK"
 # Single-quoted heredoc, not -c with nested quotes: an f-string's braces and the shell's
 # quoting fight each other and the escape only breaks at the end of a real publish.
-curl -sf --max-time 120 "https://$FQDN/api/v1/aggregates" | "$PY" <<'PY'
+# The document goes through a temp file, NOT a pipe: `curl | "$PY" <<'PY'` hands Python
+# the heredoc as stdin (the redirection replaces the pipe), so the program read its own
+# source and json.load got an empty stream — every publish since D-55 ended in a
+# JSONDecodeError after a successful upload, which D-55 misread as a cold start.
+# The API caches the blob for CACHE_TTL_SECONDS (default 300), so right after an upload
+# this line may still name the previous document; that is the cache, not a failed publish.
+LIVE_DOC="$(mktemp)"
+trap 'rm -f "$LIVE_DOC"' EXIT
+curl -sf --compressed --max-time 120 "https://$FQDN/api/v1/aggregates" -o "$LIVE_DOC"
+"$PY" - "$LIVE_DOC" <<'PY'
 import json
 import sys
 
-doc = json.load(sys.stdin)
-print("   live: schema {}, {}, through {}".format(
+with open(sys.argv[1], encoding="utf-8") as handle:
+    doc = json.load(handle)
+print("   live (may be cached up to 5 min): schema {}, {}, through {}".format(
     doc["schema_version"], doc["data_provenance"], doc["data_through_week"]
 ))
 PY

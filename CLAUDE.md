@@ -39,16 +39,25 @@ instead of cut into a gap, Timing's daypart bars became a ring (with the bars ke
 fallback wherever a block is suppressed or no denominator is published), both donuts print
 shares inside their arcs, Language's two cards are an even split, Topics' deductive card
 moved to position 2, and Language's Totals card dropped its data table and stacked its
-legend. The live blob is `v1/aggregates_2026-W30_20260801T192936Z.json`, schema 1.9.0,
-`data_through_week` 2026-W30.
-**D-62 (built 2026-08-02, not yet published) is display-only, bundle half only**: both
+legend.
+**D-62 went live 2026-08-02, display-only, bundle half only**: both
 "By program level" cards become 100%-stacked columns — Language's four languages per level,
 Adoption's three levels per measure (Active users, Messages), replacing the D-59 donut —
 with their numbers in the collapsible data table, reach kept visible as a strip, Topics'
 deductive title de-duplicated, and the User classes card taken off Adoption (the pipeline
-still publishes `user_classes`; only the card is gone).
+still publishes `user_classes`; only the card is gone). D-63 (live 2026-09-02) moved the
+landing defaults to `window=all_time&status=all`.
+**D-64 went live 2026-11-18, data half only — the WS 2026/27 refresh** (issue #16). The roster
+refresh treats `student_status` as cumulative: a usage-time record, never an enrollment
+snapshot, so no row is dropped except by erasure. The new Psychotherapy master's is published
+as `master` (tagged `psyth` in provenance, one sentence on `status_rule`), not as a fifth
+level. **2026W has no `enrollment` entry and must not get an estimated one** (owner: accurate
+data only); reach for it waits for a real full-cohort snapshot from Daniel. The roster and
+cohort derivations live beside the Excels (`derive_student_status.py`,
+`derive_cohort_totals.py`). The live blob is
+`v1/aggregates_2026-W46_20261118T174319Z.json`, schema 1.9.0, `data_through_week` 2026-W46.
 Corpus scale:
-550 students / 4,419 messages / 15 frozen emergent themes. Remaining `docs/open-questions.md`
+569 students / 4,580 messages / 15 frozen emergent themes. Remaining `docs/open-questions.md`
 items gate thesis interpretation (Wolfgang) and milestone 2, not day-to-day development.
 
 **Published labels are `statsboteval-v2`** since 2026-07-28 (D-45): same model, deployment,

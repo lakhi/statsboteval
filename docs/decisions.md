@@ -2534,3 +2534,113 @@ with an isolated two-function edit and nothing else in the bundle moving. The Ch
 extension was not connected this session, so the resolved default query params were not
 confirmed by opening the page; worth a manual check that the bare URL lands on
 `?tab=adoption&window=all_time&status=all`.
+
+## D-64 — 2026-11-18: WS 2026/27 refresh — a cumulative roster, the Psychotherapy master's counted as master, and no estimated reach
+
+The first publish of a new semester since program level went global (D-55). It needed a
+roster refresh, and it surfaced three questions about what a semester's lists can and
+cannot be used for.
+
+### What arrived, and what it is
+
+Daniel's `StatsBot Liste.xlsx` (dated 2026-10-01) has four headerless sheets: Bachelor
+Psy, Master Psy, Master PsyTh and PhD. Each row holds a matriculation number, a unet e-mail
+and a u:account uid. It is an **intake list for WS 2026/27, not an enrollment snapshot.**
+Four independent counts say so:
+- it holds 503 bachelors, against about 3,500 students in every earlier full snapshot;
+- 496 of those bachelors appear on no earlier list;
+- every 2026W starter in Britta's July 2026 list is on it;
+- her continuing students are absent, except bachelors who now appear as new masters.
+
+Matriculation number and uid agree on all 998 hits shared with older lists, so the join
+key holds.
+
+### Decided (owner)
+
+1. **The status table is cumulative. It records level at usage time and is never a
+   current-enrollment snapshot.** A student who graduated or left keeps their row, because
+   that row is what labels their past conversations. Deleting it would turn those
+   conversations into `unknown` and quietly rewrite already-published semesters. "Students
+   leaving" affects one number only, the enrolled-cohort denominator. The only path that
+   removes a row is erasure. The importer was already upsert-only; the derivation now is
+   too.
+2. **The new Psychotherapy master's (from 2026W) is published as `master`, not as a fifth
+   level.** It has about 40 enrolled students. A level that small would trip
+   `_joint_partition_floor` (D-59) in most windows and withhold messages, conversations
+   and signups on *every* level with it. Making it a level would also have meant a
+   closed-key-set change across the contract, the dashboard and `EnrollmentEntry`, and
+   StatsBot's own trial only stratifies bachelor/master. The subgroup stays recoverable
+   locally: its rows carry a `psyth` tag in the CSV's `source`, mirrored in
+   `student_status.provenance`. The `status_rule` footnote gains one sentence that names
+   its own start ("From Winter semester 2026/27, master also includes …"). That keeps it
+   true on earlier windows without a window-scoped attachment.
+3. **No estimated reach. 2026W publishes without an `enrollment` entry** until a
+   full-cohort WS 2026/27 snapshot exists. Owner, 2026-11-18: "I want accurate data."
+   An intake list cannot be a denominator: dividing by new entrants would make 2026W reach
+   incomparable with every published semester. A carry-forward estimate was built and then
+   withdrawn before publishing: Britta's July roster plus the October intake, typed by the
+   same rule. The folder cannot remove summer leavers, so the figure would have overstated
+   the cohort. The dashboard already says "Reach needs an enrolled-cohort total. None is
+   published for this semester yet." A full-cohort export like Nov 2025 / Mar 2026 has been
+   requested from Daniel. When it arrives: `derive_cohort_totals.py --snapshot …`, add
+   `2026W` to `cohort_totals.json`, then a re-aggregate-only publish.
+
+### Method notes
+
+- **The derivations now live beside the Excels, outside the repo:**
+  `derive_student_status.py` (CSV) and `derive_cohort_totals.py` (enrolled totals, with
+  `--verify`). Neither the July 2026 status CSV nor the D-55 totals had left a script
+  behind. Both print counts only.
+- **A BA→MA transitioner's master start is the FIRST episode of a pipe-separated
+  Beginnsemester.** That is the rule that reproduces the published 2025W (2,196 / 1,444)
+  and 2026S (2,012 / 1,455) totals exactly; "last episode" is off by 1–2 students. The
+  status derivation uses the same rule, so numerator and denominator share one definition
+  of "master" (D-55). No stored status row was affected.
+- Bachelors on an October master sheet become transitioners from 2026W (master from
+  2026-10-01). An earlier `ma_start_semester` is earlier evidence and is kept.
+- Roster after this publish: 569 rows, 0 corpus students unmatched, 0 rows dropped, and
+  every registrant since July typed against a list (none fell to `no-list-match`).
+
+### Source-side facts found on the way
+
+The production database also holds a `rag_`-prefixed copy of every table, plus
+`rag_roster` / `rag_allocation_slot`. These belong to StatsBot's two-arm RAG trial, which
+runs from the `rag-pilot` branch under its own URL and was still in test mode. StatsBot
+`main` is unchanged since 2026-06-21, so the production tables carry no trial columns.
+The extract names its two unprefixed tables and never reads the test stack. **Open before
+the trial launches:** real trial traffic would land in `rag_history`, invisible to this
+pipeline (recorded in `docs/source-data-dictionary.md`).
+
+The classifier deployment was checked before each classification run: still
+`gpt-5-mini` `2025-08-07`, DataZoneStandard, matching `CLASSIFIER_MODEL_TAG`. Its upgrade
+policy is `OnceNewDefaultVersionAvailable`, though, so Azure could swap the model under
+`statsboteval-v2` without notice (D-41). **Open:** pin it to no auto-upgrade, which needs
+the owner's approval because it changes an Azure resource.
+
+### Publish record — 2026-11-18
+
+**Data half only**, from the reviewed document `aggregates-review-20261118-2026W.json`.
+The full run was done in two parts:
+- **2026-11-08:** extract and classification of 152 messages;
+- **2026-11-18:** extract and classification of 9 more, plus the roster refresh.
+
+Uploaded `v1/aggregates_2026-W46_20261118T174319Z.json` and `v1/latest.json`.
+Schema **1.9.0** (unchanged), provenance production, `data_through_week` **2026-W46**,
+labels `statsboteval-v2`. No dashboard or API code changed since the D-63 deploy, so no
+bundle was built.
+
+Review gate: **2025S, 2025W and 2026S are byte-identical to the previous live document in
+every section**, overall and by level, along with their window definitions and enrolled
+totals. That is the expected result: every change in this refresh acts only on
+conversations from 2026-10-01 onwards. The only registry change is the `status_rule`
+sentence. WS 2026/27 is now the anchor semester, and the Recent group is `2026W.last4` /
+`2026W.last1`. Volumes are small, so the D-59 floor withholds most of its by-level cells,
+and `2026W.last1` is withheld entirely. That is the floor working, not a defect.
+
+**The publish script's "cold start" failure was a bug.**
+`curl … | "$PY" <<'PY'` gives Python the heredoc as stdin, because the redirection
+replaces the pipe. The program read its own source from stdin, and `json.load` then got an
+empty stream. Every publish since D-55 therefore ended in a `JSONDecodeError` *after* a
+successful upload. D-55 attributed it to an F1 cold start. The fix writes the response to
+a temp file and passes the path, and the output line now says the API may still be
+serving its cached copy.
