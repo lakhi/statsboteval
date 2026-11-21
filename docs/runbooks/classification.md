@@ -66,8 +66,16 @@ uv run --with openpyxl python -I "$R/derive_student_status.py" "$R" --write  # k
   `mar_2026`: every enrolled student, about 3,500) or intake lists (`feb_2026`,
   `StatsBot Liste` Oct 2026: new entries for one semester, a few hundred). Both can type
   students. Only a full snapshot can supply a semester's enrolled total.
-- **The sheets are headerless; row 1 is a student.** Never print a row while inspecting a
-  list, header row included. Counts only.
+- **Check that a snapshot covers every program the numerator counts.** Every student on
+  the semester's intake sheets should also appear in the snapshot; match on the
+  matriculation number, uid and e-mail separately, so a column mix-up cannot pass as a gap.
+  The Nov 2026 export left out the Psychotherapy master's (15 of its 40 entrants appeared,
+  through dual enrolment), and the programme arrived as a separate list. Union the two with
+  `derive_cohort_totals.py … --snapshot <main> --also <programme list>`, so that `master`
+  has the same meaning in both the numerator and the denominator.
+- **Most sheets are headerless; row 1 is a student.** Some exports do have a header row (the
+  Nov 2025 and Nov 2026 snapshots), so profile column classes before choosing
+  `--skip-header`. Never print a row while inspecting a list, header row included. Counts only.
 - A bachelor who appears on a new master intake sheet becomes a transitioner from that
   semester (`ma_start_semester`). An earlier `ma_start_semester` already in the CSV is
   earlier evidence and is kept.

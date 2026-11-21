@@ -2644,3 +2644,44 @@ empty stream. Every publish since D-55 therefore ended in a `JSONDecodeError` *a
 successful upload. D-55 attributed it to an F1 cold start. The fix writes the response to
 a temp file and passes the path, and the output line now says the API may still be
 serving its cached copy.
+
+### Publish record — 2026-11-21: 2026W reach, from a real snapshot
+
+SSC-Psych sent a full WS 2026/27 snapshot: 3,567 bachelor and master students, with a header
+row and no program column, in the same shape as the Nov 2025 snapshot. Before using it, we
+checked it against the October intake sheets, matching on the matriculation number, uid and
+e-mail separately:
+- **All 503 bachelor and 319 master entrants are in it;**
+- **no PhD or doctoral students are;**
+- **only 15 of the 40 Psychotherapy entrants are,** and those appear through dual enrolment.
+
+So the export had left the Psychotherapy master's out. On request, SSC-Psych sent that
+programme's list separately: the same 40 students as the October sheet. 25 of them were not
+already in the main export.
+
+The two lists are **unioned** (`derive_cohort_totals.py --also`) and typed by the D-55 method
+at 2026-11-01. The result is **2,112 bachelor and 1,470 master**. 10 students (0.3%) are on no
+program list and are excluded from both levels. `--verify` still reproduces 2025W and 2026S
+exactly.
+
+Taking the union is what makes the ratio honest. Since D-64, the numerator counts the
+Psychotherapy master's as `master`, so a denominator without it would have divided by a
+narrower population than it counts. Today the difference is 25 students in the denominator
+and none in the numerator, because every Psychotherapy student who has used StatsBot is in
+both lists. The definition, however, has to match whether or not the numbers happen to
+differ.
+
+**Data half only**, re-aggregate only (`--skip-extract --skip-classify`; the corpus is
+unchanged, through 2026-W46). Uploaded `v1/aggregates_2026-W46_20261121T131234Z.json` and
+`v1/latest.json`. **The review gate found exactly two differing paths** from the live
+document: `enrollment.per_window.2026W` (new) and `generated_at`. No usage cell, window or
+footnote moved.
+
+Reach is derived in the dashboard from published cells, so it appears only where the
+active-user cell passed the floor:
+- **master in 2026W:** 1.2%;
+- **master in `2026W.last4`:** 0.5%;
+- **no reach** wherever a level's active-user cell is withheld.
+
+The "no estimated reach" rule from earlier in this record stands: this figure exists because
+a real snapshot arrived.

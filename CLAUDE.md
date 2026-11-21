@@ -51,11 +51,12 @@ landing defaults to `window=all_time&status=all`.
 refresh treats `student_status` as cumulative: a usage-time record, never an enrollment
 snapshot, so no row is dropped except by erasure. The new Psychotherapy master's is published
 as `master` (tagged `psyth` in provenance, one sentence on `status_rule`), not as a fifth
-level. **2026W has no `enrollment` entry and must not get an estimated one** (owner: accurate
-data only); reach for it waits for a real full-cohort snapshot from Daniel. The roster and
-cohort derivations live beside the Excels (`derive_student_status.py`,
-`derive_cohort_totals.py`). The live blob is
-`v1/aggregates_2026-W46_20261118T174319Z.json`, schema 1.9.0, `data_through_week` 2026-W46.
+level. **2026W reach went live 2026-11-21**, data half only. Its enrolled totals are 2,112
+bachelor and 1,470 master, from SSC-Psych's Nov 2026 full snapshot unioned with the
+separately exported Psychotherapy list. Enrolled totals come only from real snapshots, never
+estimates (owner: accurate data only). The roster and cohort derivations live beside the
+Excels (`derive_student_status.py`, `derive_cohort_totals.py`). The live blob is
+`v1/aggregates_2026-W46_20261121T131234Z.json`, schema 1.9.0, `data_through_week` 2026-W46.
 Corpus scale:
 569 students / 4,580 messages / 15 frozen emergent themes. Remaining `docs/open-questions.md`
 items gate thesis interpretation (Wolfgang) and milestone 2, not day-to-day development.

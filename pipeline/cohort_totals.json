@@ -10,7 +10,11 @@
     "same usage-time rule status.resolve_status applies in the pipeline (Master",
     "Beginnsemester: S -> Mar 1, W -> Oct 1). Using a different rule here would put the",
     "numerator and the denominator on different definitions of 'master'. Untyped residual",
-    "is 1.6% and is excluded from both levels.",
+    "(1.6% in 2025W/2026S, 0.3% in 2026W) is excluded from both levels.",
+    "",
+    "2026W: the SSC-Psych export omitted the new Psychotherapy master's (D-64 counts it as",
+    "master), which arrived as a separate list; the two are unioned (25 of its 40 students",
+    "were not already in the main export), so 'master' means the same thing on both sides.",
     "",
     "Refresh: re-derive when a new roster snapshot arrives, in the roster-derivation session",
     "beside the Excels — this repo only records the resulting counts."
@@ -33,6 +37,12 @@
       "master": 1455,
       "source": "SSC-Psych roster lists (bachelor_and_master_students_mar_2026, typed)",
       "as_of": "2026-03-01"
+    },
+    "2026W": {
+      "bachelor": 2112,
+      "master": 1470,
+      "source": "SSC-Psych roster lists (bachelor and master students nov 2026, plus psychotherapy master students nov 2026, typed)",
+      "as_of": "2026-11-01"
     }
   }
 }
