@@ -55,10 +55,10 @@ level. **2026W reach went live 2026-11-21**, data half only. Its enrolled totals
 bachelor and 1,470 master, from SSC-Psych's Nov 2026 full snapshot unioned with the
 separately exported Psychotherapy list. Enrolled totals come only from real snapshots, never
 estimates (owner: accurate data only). The roster and cohort derivations live beside the
-Excels (`derive_student_status.py`, `derive_cohort_totals.py`). The live blob is
-`v1/aggregates_2026-W46_20261121T131234Z.json`, schema 1.9.0, `data_through_week` 2026-W46.
-Corpus scale:
-569 students / 4,580 messages / 15 frozen emergent themes. Remaining `docs/open-questions.md`
+Excels (`derive_student_status.py`, `derive_cohort_totals.py`). The latest routine weekly
+refresh (2026-12-02) made the live blob `v1/aggregates_2026-W48_20261202T145156Z.json`,
+schema 1.9.0, `data_through_week` 2026-W48. Corpus scale:
+571 students / 4,598 messages / 15 frozen emergent themes. Remaining `docs/open-questions.md`
 items gate thesis interpretation (Wolfgang) and milestone 2, not day-to-day development.
 
 **Published labels are `statsboteval-v2`** since 2026-07-28 (D-45): same model, deployment,
